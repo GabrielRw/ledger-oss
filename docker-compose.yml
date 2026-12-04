@@ -1,0 +1,20 @@
+# Local services for Ledger. Start with: docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger
+      POSTGRES_DB: ledger
+    ports:
+      - "5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+  mail:
+    # Catches magic-link emails. Inbox UI: http://localhost:8025
+    image: axllent/mailpit   # pin a specific version once it runs
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+volumes:
+  db:

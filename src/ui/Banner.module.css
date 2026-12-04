@@ -1,0 +1,53 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s16);
+  margin: var(--s12) var(--page-x) 0;
+  padding: var(--s8) var(--s12);
+  border-radius: var(--r-control);
+}
+
+.banner + .banner {
+  margin-top: var(--s8);
+}
+
+.text {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.link {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.warning .link {
+  color: var(--warning-text);
+}
+
+.danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+.danger .link {
+  color: var(--danger-text);
+}
+
+.neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+.neutral .link {
+  color: var(--accent-text);
+}

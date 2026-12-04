@@ -1,0 +1,52 @@
+{
+  "name": "ledger",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "What each product earned, what it cost, and what each partner is owed, every month, to the cent.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:mock": "STRIPE_API_BASE=http://127.0.0.1:4010/stripe REVENUECAT_API_BASE=http://127.0.0.1:4010/rc/v2 FX_API_BASE=http://127.0.0.1:4010/fx STRIPE_WEBHOOK_SECRET=whsec_mock STRIPE_APP_CLIENT_ID=ca_mock STRIPE_SECRET_KEY=sk_test_mock_platform STRIPE_OAUTH_AUTHORIZE_URL=http://127.0.0.1:4010/stripe-oauth/authorize REVENUECAT_CLIENT_ID=rc_client_mock REVENUECAT_CLIENT_SECRET=rc_secret_mock next dev",
+    "mocks": "node tests/mocks/providers.mjs",
+    "build": "next build",
+    "vercel-build": "drizzle-kit migrate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "set-password": "tsx scripts/set-password.ts",
+    "add-partner": "tsx scripts/add-partner.ts",
+    "migrate-online": "tsx scripts/migrate-online.ts",
+    "dedupe-online": "tsx scripts/dedupe-online.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "check": "npm run typecheck && npm run test && npm run test:e2e"
+  },
+  "dependencies": {
+    "@better-auth/passkey": "1.7.7",
+    "better-auth": "1.7.7",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.55.0",
+    "next": "16.4.0",
+    "nodemailer": "10.1.0",
+    "pg-boss": "12.37.1",
+    "postgres": "3.4.9",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "26.6.5",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "typescript": "5.9.3",
+    "vitest": "5.0.3"
+  }
+}

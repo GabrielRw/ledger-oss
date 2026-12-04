@@ -1,0 +1,56 @@
+.title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text-title);
+  margin: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  text-align: left;
+  height: 32px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 8px 0 0;
+}
+
+.row td {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.td {
+  height: 36px;
+  padding: 4px 8px 4px 0;
+  color: var(--text);
+}
+
+.value {
+  width: 120px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input input {
+  width: 88px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.date {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

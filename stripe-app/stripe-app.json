@@ -1,0 +1,25 @@
+{
+  "id": "com.example.ledger",
+  "version": "0.0.1",
+  "name": "Ledger",
+  "icon": "./icon.png",
+  "permissions": [
+    { "permission": "balance_read", "purpose": "Show what is available and pending in your balance." },
+    { "permission": "balance_transaction_source_read", "purpose": "Read every balance transaction: gross, fees and net per sale, refund and payout." },
+    { "permission": "charge_read", "purpose": "Match charges and refunds to their balance transactions." },
+    { "permission": "dispute_read", "purpose": "Count lost disputes as refunds." },
+    { "permission": "payout_read", "purpose": "Know when money reached your bank, for cash-basis revenue." },
+    { "permission": "customer_read", "purpose": "Name the customer on each sale." },
+    { "permission": "subscription_read", "purpose": "Compute MRR from active subscriptions." },
+    { "permission": "product_read", "purpose": "Map sales to your projects by product." },
+    { "permission": "plan_read", "purpose": "Read subscription prices for MRR." },
+    { "permission": "invoice_read", "purpose": "Tell first sales from renewals and read invoice taxes." },
+    { "permission": "event_read", "purpose": "Receive new sales, refunds and disputes as they happen." }
+  ],
+  "stripe_api_access_type": "oauth",
+  "distribution_type": "public",
+  "allowed_redirect_uris": [
+    "https://YOUR-LEDGER-DOMAIN/api/oauth/stripe/callback",
+    "http://localhost:3000/api/oauth/stripe/callback"
+  ]
+}

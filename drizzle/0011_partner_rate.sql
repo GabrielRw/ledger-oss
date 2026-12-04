@@ -1,0 +1,1 @@
+ALTER TABLE "partner" ADD COLUMN "tax_rate" text;

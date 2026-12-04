@@ -1,0 +1,5 @@
+.env*
+!.env.example
+.claude
+playwright-report
+test-results

@@ -1,0 +1,27 @@
+/* DESIGN.md §6 Toast: bottom-left, 4 s, text = past tense of the action. */
+
+.toast {
+  position: fixed;
+  left: var(--s24);
+  bottom: var(--s24);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  background: var(--text-title);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  z-index: 30;
+  animation: toastIn var(--motion);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

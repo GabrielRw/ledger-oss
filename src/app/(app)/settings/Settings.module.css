@@ -1,0 +1,13 @@
+.formColumn {
+  max-width: 480px;
+  margin-top: var(--s24);
+}
+
+.wideColumn {
+  max-width: 640px;
+  margin-top: var(--s32);
+}
+
+.section {
+  margin-top: var(--s32);
+}

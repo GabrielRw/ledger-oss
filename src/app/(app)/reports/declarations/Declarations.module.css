@@ -1,0 +1,34 @@
+.period {
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  margin: var(--s16) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--s16);
+  min-height: 52px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.amounts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-title);
+}

@@ -1,0 +1,77 @@
+/* Expenses drawer and import (DESIGN.md §6 Inputs, Drawer) */
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: end;
+  gap: var(--s12);
+}
+
+.percents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12);
+}
+
+.percent {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+}
+
+.file {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-subdued);
+}
+.file::file-selector-button {
+  height: var(--control-h);
+  margin-right: var(--s8);
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  box-shadow: var(--shadow-button);
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.fileInvalid::file-selector-button {
+  border-color: var(--danger-text);
+}
+
+.amortize {
+  height: var(--control-h);
+}
+
+/* Import: the file, then the columns two by two, then the preview */
+
+.mapping {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12) var(--s24);
+  max-width: 760px;
+  margin-top: var(--s16);
+}
+@media (max-width: 720px) {
+  .mapping {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: var(--s8);
+}
+
+.cellSelect {
+  min-width: 140px;
+}
+.cellInput {
+  min-width: 120px;
+}
+.muted td {
+  color: var(--text-disabled);
+}

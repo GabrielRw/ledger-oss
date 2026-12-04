@@ -1,0 +1,50 @@
+/* Statement page (UF-30): one centred column, flat, the Lines pattern. */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: var(--s48) var(--page-x);
+  background: var(--bg);
+}
+
+.column {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s32);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s16);
+  padding-bottom: var(--s16);
+  border-bottom: 1px solid var(--border);
+}
+
+.sub {
+  margin-top: var(--s8);
+  color: var(--text-secondary);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+}
+
+.blockTitle {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.formula {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+}

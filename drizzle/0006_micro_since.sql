@@ -1,0 +1,1 @@
+ALTER TABLE "workspace" ADD COLUMN "micro_since" date;

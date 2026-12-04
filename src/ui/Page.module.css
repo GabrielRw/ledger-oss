@@ -1,0 +1,555 @@
+/* Page title, tabs, filter row, table, card group — DESIGN.md §6 */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s16);
+}
+
+/* Home measures 8 between the title's line box and the divider (DESIGN.md §4 says 16). */
+.headerDivider {
+  padding-bottom: var(--s8);
+  border-bottom: 1px solid var(--border);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  padding-top: var(--s4);
+}
+
+/* Home measures 44 between Today and Your overview (DESIGN.md §4 says 48). */
+.section {
+  margin-top: 44px;
+}
+
+/* Tabs (transactions) */
+
+.tabs {
+  display: flex;
+  gap: var(--s24);
+  margin-top: var(--s16);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  padding: var(--s8) 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.tab:hover {
+  color: var(--text);
+}
+.tabActive,
+.tabActive:hover {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.tabActive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Filter row of chips */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s8) var(--s16);
+  margin-top: var(--s16);
+}
+/* Home measures 16 from the section title to the filter bar (DESIGN.md §4 says 24). */
+.filtersAfterTitle {
+  margin-top: var(--s16);
+}
+/* Buttons in a filter row sit on the row, not on a title's baseline. */
+.filters .actions {
+  padding-top: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--chip-h);
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip:hover {
+  background: var(--bg-group);
+}
+.chipLabel {
+  color: var(--text-subdued);
+}
+.chipDivider {
+  width: 1px;
+  height: 12px;
+  margin: 0 8px;
+  background: var(--border);
+}
+.chipValue {
+  color: var(--accent-text);
+}
+.chipChevron {
+  margin-left: 4px;
+  color: var(--text-secondary);
+}
+.chipRemove {
+  display: inline-flex;
+  margin-right: 6px;
+  color: var(--text-secondary);
+}
+
+/* Table (transactions) */
+
+.tableWrap {
+  margin-top: var(--s16);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  height: var(--thead-h);
+  padding: 0 var(--s8);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.thRight {
+  text-align: right;
+}
+
+/* A header row over groups of columns (Split tab): quiet words, a rule under each group. */
+.thGroup {
+  padding: var(--s8) var(--s8) var(--s4);
+  text-align: left;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.thGroup:empty {
+  border-bottom: none;
+}
+
+.td {
+  height: var(--row-h);
+  padding: 0 var(--s8);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row:hover .td {
+  background: var(--bg-group);
+}
+
+.checkCell {
+  width: 30px;
+  padding-left: var(--s12);
+}
+
+.checkbox {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--chart-compare);
+  border-radius: var(--r-badge);
+  background: var(--bg);
+}
+.checkbox:checked {
+  background: var(--accent)
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>")
+    center / 10px no-repeat;
+  border-color: var(--accent);
+}
+
+.emptyRow .td {
+  color: var(--text-secondary);
+}
+
+/* Card group (Home) */
+
+.cardGroup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s8);
+  margin-top: var(--s24);
+  padding: var(--s8);
+  border-radius: var(--r-group);
+  background: var(--bg-group);
+}
+
+.card {
+  padding: var(--s20);
+  border-radius: var(--r-card);
+  background: var(--bg);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s8);
+  min-height: 28px;
+}
+
+.cardTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.cardInfo {
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+
+.cardValue {
+  margin-top: var(--s4);
+}
+
+@media (max-width: 1100px) {
+  .cardGroup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .cardGroup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Status badge (transactions) */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--badge-h);
+  padding: 0 6px;
+  border-radius: var(--r-badge);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badgeSuccess {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.badgeNeutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+.badgeWarning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.badgeDanger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* Amount cell: value 600 title + currency code 400 secondary */
+
+.amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s8);
+  font-variant-numeric: tabular-nums;
+}
+.amountValue {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.amountCode {
+  color: var(--text-secondary);
+}
+
+.rowLink {
+  cursor: pointer;
+}
+.rowSelected .td {
+  background: var(--accent-tint);
+}
+.cellDate {
+  color: var(--text-secondary);
+}
+
+/* Bulk bar replaces the filter row when rows are selected */
+
+.bulk {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  margin-top: var(--s16);
+  min-height: 28px;
+}
+.bulkCount {
+  margin-right: var(--s8);
+}
+
+/* Drawer (right side, 480 wide) */
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--drawer-w);
+  max-width: 100vw;
+  padding: var(--s24);
+  background: var(--bg);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-popover);
+  overflow-y: auto;
+  z-index: 31;
+  animation: drawerIn var(--motion);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s24);
+}
+.drawerHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s16);
+}
+.drawerTitle {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.drawerClose {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-control);
+  color: var(--text-subdued);
+}
+.drawerClose:hover {
+  background: var(--bg-group);
+}
+.drawerFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s8);
+  margin-top: auto;
+}
+
+/* Key–value lines in drawers */
+
+.lines {
+  display: flex;
+  flex-direction: column;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s16);
+  min-height: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.lineKey {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-label);
+}
+.lineValue {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Copyable value: mono text + Copy button */
+
+.copyRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+}
+.copyValue {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Check list (scopes) */
+
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4) var(--s16);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  font-size: 14px;
+  line-height: 20px;
+}
+.checkOk {
+  color: var(--success-text);
+}
+.checkMissing {
+  color: var(--danger-text);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: var(--s4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s16);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  flex-wrap: wrap;
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Modal: centred, 480 wide, radius 12; confirmations only */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 27, 37, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: var(--s24);
+}
+.modal {
+  width: 480px;
+  max-width: 100%;
+  padding: var(--s24);
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-popover);
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s24);
+  animation: menuIn var(--motion);
+}
+
+/* Connection list in the Sources drawer */
+
+.sourceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sourceItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: var(--s16);
+  min-height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sourceName {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sourceNested {
+  padding-left: var(--s12);
+}
+.caption {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* An error line without a field (DESIGN.md §6 Inputs: 12/16 danger). */
+.error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--danger-text);
+}

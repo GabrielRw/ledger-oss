@@ -1,0 +1,84 @@
+/* DESIGN.md §6 Inputs */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-label);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input,
+.select {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  transition: border-color var(--motion), box-shadow var(--motion);
+}
+
+.select {
+  appearance: none;
+  padding-right: 26px;
+}
+
+.chevron {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  color: var(--text-subdued);
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+
+.invalid {
+  border-color: var(--danger-text);
+}
+
+.error {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--danger-text);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  resize: vertical;
+}
+.textarea:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}

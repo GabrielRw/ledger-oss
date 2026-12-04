@@ -1,0 +1,270 @@
+/* Ledger — tokens from docs/DESIGN.md. Light theme only. */
+
+:root {
+  /* §2 Color — surfaces */
+  --bg: #ffffff;
+  --bg-group: #f5f6f8;
+  /* text, darkest → lightest */
+  --text-strong: #1a1b25;
+  --text-title: #30313d;
+  --text: #353a44;
+  --text-label: #414552;
+  --text-subdued: #545969;
+  --text-secondary: #687385;
+  --text-tertiary: #87909f;
+  --text-disabled: #a3acba;
+  /* accent */
+  --accent: #d7263d;
+  --accent-text: #b3122b;
+  --accent-tint: #fdf2f3;
+  --accent-range: #fbe4e7;
+  /* charts */
+  --chart-line: #e5484d;
+  --chart-compare: #c0c8d2;
+  /* lines */
+  --border: #d8dee4;
+  --border-subtle: #ebeef1;
+  /* status */
+  --success-bg: #cbf4c9;
+  --success-text: #0e6245;
+  --neutral-bg: #ebeef1;
+  --neutral-text: #545969;
+  --warning-bg: #fcedb9;
+  --warning-text: #a82c00;
+  --danger-bg: #ffe7f2;
+  --danger-text: #b3093c;
+  --focus: 0 0 0 3px rgba(215, 38, 61, .25);
+
+  /* §3 Type */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  /* §4 Space (4 px grid) */
+  --s4: 4px;
+  --s8: 8px;
+  --s12: 12px;
+  --s16: 16px;
+  --s20: 20px;
+  --s24: 24px;
+  --s32: 32px;
+  --s40: 40px;
+  --s48: 48px;
+
+  /* §4 Sizes */
+  --page-x: 32px;
+  --content-max: 1280px;
+  --topbar-h: 56px;
+  --nav-h: 44px;
+  --sidebar-w: 200px;
+  --control-h: 28px;
+  --chip-h: 24px;
+  --thead-h: 32px;
+  --row-h: 36px;
+  --badge-h: 20px;
+  --drawer-w: 480px;
+  --popover-date-w: 760px;
+
+  /* §4 Radius */
+  --r-badge: 4px;
+  --r-control: 6px;
+  --r-card: 6px;
+  --r-group: 12px;
+  --r-popover: 12px;
+  --r-pill: 999px;
+
+  /* §4 Elevation */
+  --shadow-button: 0 1px 1px rgba(64, 68, 82, 0.16);
+  --shadow-primary: 0 1px 1px rgba(0, 0, 0, 0.12);
+  --shadow-popover: 0 15px 35px rgba(49, 49, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  /* §4 Motion */
+  --motion: 120ms ease-out;
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* `hidden` wins over a class that sets display. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+svg {
+  display: block;
+}
+
+/* Numbers: amounts, dates, times */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* §3 Type roles */
+.t-page-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.t-hero {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+.t-card-value {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+.t-popover-heading {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text);
+}
+.t-sidebar-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.t-card-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+.t-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-label);
+}
+.t-selector {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-subdued);
+}
+.t-body {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text);
+}
+.t-link {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+.t-link:hover {
+  text-decoration: underline;
+}
+.t-meta {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.t-small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.t-timestamp {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-subdued);
+  font-variant-numeric: tabular-nums;
+}
+.t-axis {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.t-th {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-title);
+}
+.t-formula {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* Empty value "—" */
+.empty {
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms linear;
+  }
+}

@@ -1,0 +1,147 @@
+/* Project page: Split table, rule drawer (DESIGN.md §6 Formula field), settings. */
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  align-items: end;
+  gap: var(--s12);
+}
+
+.percent {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+}
+
+/* Formula field: Formula type, min height 28, grows to 3 lines. */
+.formula {
+  width: 100%;
+  min-height: 28px;
+  max-height: calc(3 * 20px + 10px);
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  resize: vertical;
+  field-sizing: content;
+}
+.formula:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+  outline: none;
+}
+.formulaInvalid {
+  border-color: var(--danger-text);
+}
+
+/* Variable chips: height 20, radius 4, accent tint, 12/16 600 accent text. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+.chip {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-badge);
+  background: var(--accent-tint);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+}
+.chip:hover {
+  background: var(--accent-range);
+}
+
+/* Preview line: "This month" 12/16 secondary + amount 14/20 600 title. */
+.preview {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s8);
+}
+.previewLabel {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.previewValue {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.rule {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s12);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s24);
+  max-width: 480px;
+  margin-top: var(--s24);
+}
+
+.sectionTitle {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.sourceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s12);
+  min-height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cells {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+}
+
+/* Split tab: the month table below the partners table. */
+.byMonth {
+  margin-top: var(--s24);
+}
+
+/* Split tab bar: each part's share of a month's profit (partners, URSSAF, you). */
+.bar {
+  display: flex;
+  width: 96px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+
+/* Month drawer: steps signed and quiet, subtotals in the title colour. */
+.step {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.subtotal {
+  font-weight: 600;
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}

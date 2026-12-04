@@ -1,0 +1,62 @@
+/* DESIGN.md §6 Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-h);
+  padding: 0 10px;
+  border-radius: var(--r-control);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--motion);
+}
+
+.secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-button);
+}
+.secondary:hover {
+  background: var(--bg-group);
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-primary);
+}
+.primary:hover {
+  filter: brightness(0.96);
+}
+
+.link {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.icon {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+.button:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+.primary:disabled {
+  color: #fff;
+  opacity: 0.6;
+}

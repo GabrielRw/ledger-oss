@@ -1,0 +1,1 @@
+ALTER TABLE "connection" ADD COLUMN "apple_small_business_since" date;

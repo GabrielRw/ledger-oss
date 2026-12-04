@@ -1,0 +1,69 @@
+.mark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.large {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+.accent {
+  background: var(--accent-tint);
+  color: var(--accent-text);
+}
+.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+.neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+
+/* Icon picker: the marks as radios */
+.picker {
+  display: flex;
+  gap: var(--s8);
+}
+.choice {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--accent);
+}
+.choice:focus-within {
+  box-shadow: var(--focus);
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+}

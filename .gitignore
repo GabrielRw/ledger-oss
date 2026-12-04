@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel CLI link (local)
+.vercel

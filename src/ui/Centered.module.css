@@ -1,0 +1,47 @@
+/* DESIGN.md §7 Onboarding: one centred column 480 wide, one step per screen. */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 96px var(--page-x) var(--s48);
+}
+
+.column {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s24);
+}
+
+.title {
+  padding-bottom: var(--s16);
+  border-bottom: 1px solid var(--border);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s16);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s8);
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.error {
+  display: flex;
+  gap: var(--s4);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--danger-text);
+}

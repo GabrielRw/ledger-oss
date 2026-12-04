@@ -1,0 +1,56 @@
+.status {
+  display: flex;
+  gap: var(--s8);
+}
+
+.lineValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+}
+
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s8) var(--s12);
+}
+
+.sectionTitle {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.statement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s12);
+  min-height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.statementActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s12);
+}
+
+.downloads {
+  display: flex;
+  flex-direction: column;
+}
+.download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12);
+}

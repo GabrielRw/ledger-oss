@@ -1,0 +1,6 @@
+/* Empty table: two words and one button (DESIGN.md §8). */
+.empty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s12);
+}

@@ -1,0 +1,312 @@
+/* DESIGN.md §5 App shell (transactions pattern): top bar 56 · nav row 44 · sidebar 200 */
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar */
+
+.topbar {
+  height: var(--topbar-h);
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 480px) 1fr;
+  align-items: center;
+  gap: var(--s16);
+  padding: 0 var(--page-x);
+}
+
+.topbarRight {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+  height: var(--control-h);
+  padding: 0 var(--s8) 0 0;
+  border-radius: var(--r-control);
+}
+.switcher:hover {
+  background: var(--bg-group);
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-tint);
+  color: var(--accent-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.switcherName {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.switcherChevron {
+  color: var(--text-subdued);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 8px 0 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+.searchInput::placeholder {
+  color: var(--text-secondary);
+}
+.searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+
+.avatarButton {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-group);
+  color: var(--text-label);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.avatarButton:hover {
+  background: var(--border-subtle);
+}
+
+/* Nav row */
+
+.nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: 0 calc(var(--page-x) - 12px);
+  border-bottom: 1px solid var(--border-subtle);
+  /* Narrow screens: the pills scroll sideways instead of widening the page. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar {
+  display: none;
+}
+.pill {
+  flex-shrink: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-h);
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background-color var(--motion);
+}
+.pill:hover {
+  background: var(--bg-group);
+}
+.pillActive,
+.pillActive:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Body */
+
+.body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-x));
+  padding: 28px var(--page-x) var(--s48);
+}
+
+.mainCentered {
+  margin: 0 auto;
+}
+
+/* Sidebar */
+
+.sidebar {
+  flex: 0 0 var(--sidebar-w);
+  width: var(--sidebar-w);
+  padding: 34px var(--s12) var(--s48) var(--page-x);
+  position: sticky;
+  top: 0;
+}
+
+.sidebarTitle {
+  margin-bottom: var(--s12);
+}
+
+.sidebarList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s8);
+  height: var(--control-h);
+  padding-left: var(--s16);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text);
+  border-radius: 0 var(--r-control) var(--r-control) 0;
+}
+.sidebarItem:hover {
+  color: var(--text-title);
+}
+.sidebarItemNested {
+  padding-left: calc(var(--s16) + var(--s12));
+}
+.sidebarItemActive {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.sidebarItemActive::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+.sidebarCount {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Menu popover (workspace switcher, avatar) */
+
+.menuAnchor {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  min-width: 180px;
+  padding: var(--s8);
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: var(--shadow-popover);
+  z-index: 20;
+  animation: menuIn var(--motion);
+}
+.menuLeft {
+  left: 0;
+}
+.menuRight {
+  right: 0;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 var(--s8);
+  border-radius: var(--r-badge);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  text-align: left;
+}
+.menuItem:hover {
+  background: var(--bg-group);
+}
+.menuItemActive {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+  }
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex-basis: auto;
+    padding-bottom: 0;
+  }
+}
